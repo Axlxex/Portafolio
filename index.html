@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto IA — Inteligencia Artificial para tu Negocio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f4f0;
+    --purple: #7c3aed;
+    --purple-light: #a78bfa;
+    --purple-dim: #1e1033;
+    --green: #00e5a0;
+    --gray: #888;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(16px);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--purple-light); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--purple);
+    color: var(--white) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.04em;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--purple-light) !important; color: var(--black) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.18) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    pointer-events: none;
+  }
+
+  .hero-glow-2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%);
+    bottom: 50px;
+    left: 10%;
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--purple-dim);
+    border: 1px solid rgba(124,58,237,0.3);
+    color: var(--purple-light);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--purple-light);
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1.15rem;
+    color: var(--gray);
+    max-width: 520px;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--purple);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--purple-light);
+    color: var(--black);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--white); }
+
+  .hero-stats {
+    margin-top: 5rem;
+    display: flex;
+    gap: 4rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .stat-num span { color: var(--green); }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--gray);
+    letter-spacing: 0.03em;
+    margin-top: 0.2rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 4rem;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--purple-light);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-desc {
+    color: var(--gray);
+    max-width: 540px;
+    font-size: 1rem;
+    margin-bottom: 4rem;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 4rem;
+  }
+
+  /* SERVICES GRID */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--black);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .service-card:hover { background: #111; }
+
+  .service-card.featured {
+    background: var(--purple-dim);
+    grid-column: span 2;
+  }
+
+  .service-card.featured:hover { background: #1a0d3d; }
+
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card.featured .service-icon {
+    background: rgba(124,58,237,0.3);
+    border-color: rgba(167,139,250,0.4);
+  }
+
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .service-desc {
+    color: var(--gray);
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .service-features {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .feature-tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: rgba(255,255,255,0.6);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+
+  .feature-tag.green {
+    background: rgba(0,229,160,0.08);
+    border-color: rgba(0,229,160,0.2);
+    color: var(--green);
+  }
+
+  /* HOW IT WORKS */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .step {
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(124,58,237,0.15);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-desc {
+    color: var(--gray);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .step::after {
+    content: '→';
+    position: absolute;
+    right: -1rem;
+    top: 0.5rem;
+    color: rgba(124,58,237,0.3);
+    font-size: 1.5rem;
+  }
+
+  .step:last-child::after { display: none; }
+
+  /* USE CASES */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+
+  .case-card {
+    background: var(--black);
+    padding: 2.5rem;
+    transition: background 0.3s;
+  }
+
+  .case-card:hover { background: #0f0f0f; }
+
+  .case-industry {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--purple-light);
+    margin-bottom: 1rem;
+  }
+
+  .case-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .case-desc {
+    color: var(--gray);
+    font-size: 0.85rem;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+
+  .case-result {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--green);
+  }
+
+  .case-result::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* TOOLS */
+  .tools-section {
+    background: #0d0d0d;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .tool-pill {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: rgba(255,255,255,0.7);
+    padding: 0.6rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+  }
+
+  .tool-pill:hover {
+    background: rgba(124,58,237,0.1);
+    border-color: rgba(124,58,237,0.3);
+    color: var(--white);
+  }
+
+  .tool-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--purple-light);
+  }
+
+  /* CHAT DEMO */
+  .demo-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .demo-phone {
+    background: #111;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1.5rem;
+    max-width: 340px;
+  }
+
+  .demo-phone-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.2rem;
+  }
+
+  .demo-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .demo-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .demo-status {
+    font-size: 0.72rem;
+    color: var(--green);
+  }
+
+  .chat-bubble {
+    margin-bottom: 0.75rem;
+    max-width: 85%;
+  }
+
+  .chat-bubble.user {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .bubble-text {
+    display: inline-block;
+    padding: 0.6rem 0.9rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .chat-bubble.bot .bubble-text {
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.2);
+    border-bottom-left-radius: 4px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .chat-bubble.user .bubble-text {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border);
+    border-bottom-right-radius: 4px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .bubble-time {
+    font-size: 0.65rem;
+    color: var(--gray);
+    margin-top: 0.25rem;
+    padding: 0 0.2rem;
+  }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    background: var(--purple-dim);
+    border-top: 1px solid rgba(124,58,237,0.2);
+    border-bottom: 1px solid rgba(124,58,237,0.2);
+  }
+
+  .cta-section .section-title {
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .cta-section .section-desc {
+    margin: 0 auto 3rem;
+    text-align: center;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .contact-info {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .contact-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  .contact-value {
+    font-size: 0.9rem;
+    color: var(--purple-light);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  .footer-logo span { color: var(--purple-light); }
+
+  .footer-text {
+    font-size: 0.75rem;
+    color: var(--gray);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card.featured { grid-column: span 1; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .demo-section { grid-template-columns: 1fr; }
+    .demo-phone { max-width: 100%; }
+    .divider { margin: 0 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Auto<span> IA</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#casos">Casos de uso</a></li>
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+
+  <div class="hero-tag">Inteligencia Artificial aplicada a tu negocio</div>
+
+  <h1>Tu negocio opera.<br>La <em>IA</em> trabaja.</h1>
+
+  <p class="hero-sub">
+    Automatizamos los procesos repetitivos de tu empresa usando inteligencia artificial — desde la atención en WhatsApp hasta reportes financieros y contables.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#contacto" class="btn-primary">Solicitar demo gratis</a>
+    <a href="#servicios" class="btn-ghost">Ver servicios →</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">24<span>/7</span></div>
+      <div class="stat-label">Atención automatizada</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span>-</span>80<span>%</span></div>
+      <div class="stat-label">Tiempo en tareas manuales</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span>+</span>3x</div>
+      <div class="stat-label">Velocidad de respuesta</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SERVICES -->
+<section id="servicios">
+  <div class="section-label">Lo que hacemos</div>
+  <h2 class="section-title">Soluciones de IA<br>para tu operación</h2>
+  <p class="section-desc">No vendemos software genérico. Diseñamos automatizaciones a la medida de tu negocio, usando los modelos de IA más avanzados del mercado.</p>
+
+  <div class="services-grid">
+
+    <!-- FEATURED -->
+    <div class="service-card featured">
+      <div class="service-icon">💬</div>
+      <div class="service-title">Atención automatizada por WhatsApp</div>
+      <div class="service-desc">
+        Tu WhatsApp empresarial atendido por un agente de IA que habla como una persona real. Agenda citas, responde preguntas frecuentes, informa precios y servicios, gestiona solicitudes — todo sin intervención humana, incluso de noche y en fines de semana.
+      </div>
+      <div class="service-features">
+        <span class="feature-tag green">Disponible 24/7</span>
+        <span class="feature-tag">Agendamiento de citas</span>
+        <span class="feature-tag">Catálogo de servicios</span>
+        <span class="feature-tag">Precios y tarifas</span>
+        <span class="feature-tag">Recordatorios automáticos</span>
+        <span class="feature-tag">PQRS y solicitudes</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <div class="service-title">Automatización de reportes</div>
+      <div class="service-desc">
+        Convertimos tus procesos manuales de generación de reportes en flujos automáticos. Descarga, conciliación, consolidación y envío de informes sin intervención humana.
+      </div>
+      <div class="service-features">
+        <span class="feature-tag">Reportes financieros</span>
+        <span class="feature-tag">Conciliaciones</span>
+        <span class="feature-tag">Envío automático</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🧾</div>
+      <div class="service-title">Automatización contable</div>
+      <div class="service-desc">
+        Procesamiento inteligente de facturas, cruce de cuentas, alertas de vencimientos y generación de informes contables usando IA para leer y clasificar documentos.
+      </div>
+      <div class="service-features">
+        <span class="feature-tag">Lectura de facturas</span>
+        <span class="feature-tag">Cruce de cuentas</span>
+        <span class="feature-tag">Alertas</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🔄</div>
+      <div class="service-title">Integración de sistemas</div>
+      <div class="service-desc">
+        Conectamos tus herramientas existentes — ERP, hojas de cálculo, correo, WhatsApp — para que la información fluya sola entre sistemas sin copiar y pegar datos.
+      </div>
+      <div class="service-features">
+        <span class="feature-tag">Google Sheets</span>
+        <span class="feature-tag">Email</span>
+        <span class="feature-tag">APIs</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📈</div>
+      <div class="service-title">Dashboards inteligentes</div>
+      <div class="service-desc">
+        Paneles de control con tus métricas clave actualizados en tiempo real. Sin exportar a Excel, sin esperar al área de sistemas. Tu información donde la necesitas.
+      </div>
+      <div class="service-features">
+        <span class="feature-tag">Tiempo real</span>
+        <span class="feature-tag">Power BI</span>
+        <span class="feature-tag">A la medida</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-label">El proceso</div>
+  <h2 class="section-title">Cómo trabajamos</h2>
+  <p class="section-desc">Sin complicaciones. En pocos días tu negocio ya tiene IA trabajando.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Diagnóstico</div>
+      <div class="step-desc">Identificamos juntos qué procesos consumen más tiempo y cuáles se pueden automatizar de inmediato.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Diseño</div>
+      <div class="step-desc">Diseñamos el flujo automatizado a la medida de tu negocio, con la información y lógica que necesitas.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Implementación</div>
+      <div class="step-desc">Configuramos la IA, la conectamos a tus sistemas existentes y hacemos las pruebas necesarias.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">En producción</div>
+      <div class="step-desc">Tu automatización queda activa. Hacemos seguimiento y ajustes para que funcione perfectamente.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CASOS DE USO -->
+<section id="casos">
+  <div class="section-label">Casos de uso</div>
+  <h2 class="section-title">Negocios que se<br>benefician hoy</h2>
+  <p class="section-desc">Aplicamos IA en industrias donde los procesos manuales generan más fricción y pérdida de tiempo.</p>
+
+  <div class="cases-grid">
+
+    <div class="case-card">
+      <div class="case-industry">Transporte y logística</div>
+      <div class="case-title">Cotizaciones y atención de clientes por WhatsApp</div>
+      <div class="case-desc">Recibe solicitudes de cotización, informa tarifas y zonas de cobertura, gestiona PQRS y hace seguimiento de servicios — todo automático, todo el tiempo.</div>
+      <div class="case-result">Reducción del 70% en tiempo de atención al cliente</div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-industry">Salud y bienestar</div>
+      <div class="case-title">Agendamiento inteligente de citas médicas</div>
+      <div class="case-desc">El paciente escribe, la IA agenda. Consulta disponibilidad, confirma la cita, envía recordatorios y responde preguntas de servicios y precios sin intermediarios.</div>
+      <div class="case-result">Cero citas perdidas por falta de respuesta</div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-industry">Contabilidad y finanzas</div>
+      <div class="case-title">Reportes y conciliaciones automáticas</div>
+      <div class="case-desc">Eliminamos las descargas manuales, el copy-paste entre archivos y la construcción manual de informes. La IA lee, cruza y genera reportes listos para revisión.</div>
+      <div class="case-result">De 4 horas a 10 minutos por reporte</div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-industry">Mascotas y veterinaria</div>
+      <div class="case-title">Atención completa para veterinarias y entrenadores</div>
+      <div class="case-desc">Agenda consultas, informa planes de vacunación, precios de servicios y productos. La IA conoce todo el catálogo de tu negocio y responde como tu mejor asesor.</div>
+      <div class="case-result">Atención activa incluso en horarios no laborales</div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TOOLS -->
+<section class="tools-section">
+  <div class="section-label">Tecnología</div>
+  <h2 class="section-title">Construido con las<br>mejores herramientas de IA</h2>
+  <p class="section-desc">Usamos los modelos y plataformas más avanzados del mercado, integrados de forma inteligente a tu operación.</p>
+
+  <div class="tools-grid">
+    <div class="tool-pill"><span class="tool-dot"></span>Claude (Anthropic)</div>
+    <div class="tool-pill"><span class="tool-dot"></span>GPT-4</div>
+    <div class="tool-pill"><span class="tool-dot"></span>WhatsApp Business API</div>
+    <div class="tool-pill"><span class="tool-dot"></span>n8n Workflows</div>
+    <div class="tool-pill"><span class="tool-dot"></span>Python</div>
+    <div class="tool-pill"><span class="tool-dot"></span>Power BI</div>
+    <div class="tool-pill"><span class="tool-dot"></span>Google Sheets</div>
+    <div class="tool-pill"><span class="tool-dot"></span>Databricks</div>
+    <div class="tool-pill"><span class="tool-dot"></span>Django REST</div>
+    <div class="tool-pill"><span class="tool-dot"></span>Docker</div>
+    <div class="tool-pill"><span class="tool-dot"></span>GitHub Actions</div>
+    <div class="tool-pill"><span class="tool-dot"></span>Evolution API</div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="demo-section">
+    <div>
+      <div class="section-label">Demo en vivo</div>
+      <h2 class="section-title">Así habla tu<br>WhatsApp con IA</h2>
+      <p class="section-desc" style="margin-bottom:2rem;">
+        El agente de IA conoce tu negocio, tus servicios, tus precios y tu disponibilidad. Responde en lenguaje natural, sin sonar a bot, sin errores, sin cansarse.
+      </p>
+      <a href="#contacto" class="btn-primary">Quiero una demo para mi negocio</a>
+    </div>
+
+    <div class="demo-phone">
+      <div class="demo-phone-header">
+        <div class="demo-avatar">🤖</div>
+        <div>
+          <div class="demo-name">Asistente Virtual</div>
+          <div class="demo-status">● En línea ahora</div>
+        </div>
+      </div>
+
+      <div class="chat-bubble user">
+        <div class="bubble-text">Buenas, necesito cotizar un transporte de carga para mañana desde Medellín a Barranquilla</div>
+        <div class="bubble-time">10:32 a.m.</div>
+      </div>
+
+      <div class="chat-bubble bot">
+        <div class="bubble-text">¡Hola! Con gusto te ayudo con eso 😊 Para darte una cotización precisa necesito algunos datos: ¿qué tipo de carga es? (líquidos, graneles, otro) y ¿cuántas toneladas aproximadamente?</div>
+        <div class="bubble-time">10:32 a.m.</div>
+      </div>
+
+      <div class="chat-bubble user">
+        <div class="bubble-text">Es granel, como 20 toneladas</div>
+        <div class="bubble-time">10:33 a.m.</div>
+      </div>
+
+      <div class="chat-bubble bot">
+        <div class="bubble-text">Perfecto, tenemos disponibilidad para mañana en esa ruta. El servicio de graneles para 20 ton Medellín–Barranquilla tiene un tiempo estimado de 18-20 horas. ¿Te envío la cotización formal al correo o prefieres que te llame un asesor?</div>
+        <div class="bubble-time">10:33 a.m.</div>
+      </div>
+
+      <div class="chat-bubble user">
+        <div class="bubble-text">Al correo por favor</div>
+        <div class="bubble-time">10:34 a.m.</div>
+      </div>
+
+      <div class="chat-bubble bot">
+        <div class="bubble-text">Listo ✅ ¿Cuál es tu correo? En menos de 10 minutos recibes la cotización detallada.</div>
+        <div class="bubble-time">10:34 a.m.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CTA -->
+<section class="cta-section" id="contacto">
+  <div class="section-label">Hablemos</div>
+  <h2 class="section-title">¿Listo para automatizar<br>tu negocio?</h2>
+  <p class="section-desc">
+    La demo es gratis, dura 20 minutos y te mostramos en vivo cómo funciona para tu industria específica. Sin compromiso.
+  </p>
+  <div class="cta-buttons">
+    <a href="https://wa.me/573001234567" class="btn-primary">Escribir por WhatsApp</a>
+    <a href="mailto:diego@auto-ia.co" class="btn-ghost">Enviar correo →</a>
+  </div>
+  <div class="contact-info">
+    <div class="contact-item">
+      <span class="contact-label">WhatsApp</span>
+      <span class="contact-value">+57 300 123 4567</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Correo</span>
+      <span class="contact-value">diego@auto-ia.co</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Ciudad</span>
+      <span class="contact-value">Medellín, Colombia</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Auto<span> IA</span></div>
+  <div class="footer-text">© 2025 Auto IA — Medellín, Colombia. Inteligencia Artificial para negocios reales.</div>
+</footer>
+
+</body>
+</html>
